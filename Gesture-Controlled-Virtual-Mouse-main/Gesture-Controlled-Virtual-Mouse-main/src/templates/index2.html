@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Controller</title>
+
+    <!-- ✅ KEEP THIS EXACTLY -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+</head>
+<body>
+
+  <!-- 🌐 Navigation Bar -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🏠 Home Section -->
+  <section id="home">
+    <h1>Launch an AI Feature</h1>
+    <div class="button-container">
+      <button onclick="launchFeature('keyboard')">Gesture Keyboard</button>
+      <button onclick="launchFeature('voice')">Voice Assistant</button>
+      <button id="stopBtn" onclick="stopFeature()" style="display:none;">Stop Feature</button>
+    </div>
+    <div id="statusBar">No feature running</div>
+  </section>
+
+  <!-- ℹ About Section -->
+  <section id="about">
+    <h2>About</h2>
+    <p>This web application allows users to launch and control AI-powered modules such as hand gesture recognition, keyboard gestures, and voice assistance—all from a single interface. Designed for flexibility and ease of use, it brings intelligent interaction to your fingertips.</p>
+  </section>
+
+  <!-- 📬 Contact Section -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Have questions or want to collaborate? Reach out at <a href="mailto:sushmitha@gmail.com">sushmitha@gmail.com</a>.</p>
+  </section>
+
+  <!-- 🧼 Footer -->
+  <footer>
+    <p>&copy; 2025 AI Feature Launcher. All rights reserved.</p>
+  </footer>
+
+<script>
+  function launchFeature(type) {
+    const status = document.getElementById("statusBar");
+    status.textContent = type.toUpperCase() + " feature running...";
+    document.getElementById("stopBtn").style.display = "inline-block";
+
+    if (type === "keyboard") {
+      fetch('/start_keyboard');
+    } else if (type === "voice") {
+      fetch('/start_voice');
+    }
+  }
+
+  function stopFeature() {
+    fetch('/stop_feature');
+    const status = document.getElementById("statusBar");
+    status.textContent = "No feature running";
+    document.getElementById("stopBtn").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
